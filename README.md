@@ -43,7 +43,9 @@
 
 在 DSH「插件」页面点击「添加插件」，选择以下任意一种来源：
 
-- **本地目录 / 打包文件**：选择本项目的目录，或 `npm pack` 后生成的 `dsh-trae-cai-<version>.tgz`。
+- **Release 安装包链接（推荐，无需 git）**：直接粘贴以下链接即可安装：
+  `https://github.com/chuymxxr/dsh-trae-cai/releases/download/v0.1.0/dsh-trae-cai-0.1.0.tgz`
+- **本地目录 / 打包文件**：选择本项目的目录，或下载 `dsh-trae-cai-0.1.0.tgz` 后选择该文件进行安装。
 - **npm 包**（发布到 npm registry 后）：`dsh-trae-cai`（或 `dsh-trae-cai@0.1.0`）。
 - **Git 仓库**：`git+https://github.com/chuymxxr/dsh-trae-cai.git`（需 `git` 可用）。
 
