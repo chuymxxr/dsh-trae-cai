@@ -1,0 +1,7 @@
+# Self-contained bundle row for dsh-trae-cai.
+# No config overrides are written here and this plugin NEVER modifies the
+# profile's cordis.patch.yml. Non-secret settings live in the plugin's own JSON
+# file; secrets live in DSH's credential store (ctx.credentials).
+- insert:
+    - id: trae-multi
+      name: dsh-trae-cai

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "TRAE multi-account models & quota",
+    "description": "Independent TRAE enterprise and personal multi-account plugin: per-account model routes, PAT or browser OAuth model login, console e-mail/password dedicated to enterprise seat balance lookup, per-model selection and an optional composer account switcher. Credentials are only sent to official TRAE HTTPS origins; this usage may violate TRAE's terms of service — evaluate at your own risk.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}
