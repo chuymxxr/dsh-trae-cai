@@ -1,0 +1,75 @@
+name: Release
+
+# 打 tag（如 v0.1.1）时自动：跑测试 → 打包 → 创建 GitHub Release 并上传安装包。
+# 未发布到 npm，安装包只通过 GitHub Release 分发。
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check tag matches package version
+        run: |
+          PKG_VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$PKG_VERSION" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version $PKG_VERSION"
+            exit 1
+          fi
+
+      - name: Run tests
+        run: node test/run-all.mjs
+
+      - name: Pack
+        run: npm pack
+
+      - name: Compute SHA-256
+        id: sha
+        run: |
+          FILE="$(ls dsh-trae-cai-*.tgz)"
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          echo "sha=$(sha256sum "$FILE" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dsh-trae-cai-*.tgz
+          generate_release_notes: false
+          body: |
+            TRAE 多账号模型与额度插件（`dsh-trae-cai`）${{ github.ref_name }}。
+
+            ## 安装方式
+
+            在 DeepSeek Harness（DSH `0.4.0-rc.1` 及以上的 0.4.x 版本）中打开 **插件 → 添加插件**，粘贴下方链接直接安装：
+
+            ```
+            https://github.com/chuymxxr/dsh-trae-cai/releases/download/${{ github.ref_name }}/dsh-trae-cai-${{ github.ref_name }}.tgz
+            ```
+
+            也可以下载下方 Assets 里的安装包文件，在「添加插件」中选择该本地文件进行安装。
+
+            ## 使用说明
+
+            1. 安装完成后重启 DeepSeek Harness 生效。
+            2. 打开「设置 → TRAE 多账号」，添加企业版或个人版账号（粘贴 PAT 或点击「一键授权登录」），勾选需要的模型。
+            3. 在会话的模型选择器中选择对应账号分组（`trae-multi-*`）下的模型即可使用。
+
+            安装失败时请参阅仓库 README 的「安装失败排查」。
+      - name: Append checksum to release notes
+        run: |
+          gh release edit "${{ github.ref_name }}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --notes-append $'- 文件：`${{ steps.sha.outputs.file }}`\n- SHA-256：`${{ steps.sha.outputs.sha }}`'
+        env:
+          GH_TOKEN: ${{ github.token }}
