@@ -70,7 +70,7 @@ https://codeload.github.com/chuymxxr/dsh-trae-cai/zip/9083503b9e664396054285844e
 
 恢复 31 个文件，包括完整 `test/`。恢复的是源码 ZIP，而不是不包含测试目录的 Release 安装包。
 
-恢复后的目录没有 `.git` 元数据；本项目后续明确采用本地源码副本配合 Tabbit 网页提交，不要求本地 Git。恢复后新增的 `DEVELOPMENT.md`、`RELEASE.md` 和本事故记录属于尚未推送的本地改动。
+恢复后的目录没有 `.git` 元数据；本项目后续明确采用本地源码副本配合 Tabbit 网页提交，不要求本地 Git。恢复后新增的 `DEVELOPMENT.md`、`RELEASE.md`、本事故记录及后续流程补全已通过 Tabbit 提交至 `181a6f2b79ff7f8eb4af3df30e62d419c8274426`，并逐文件核对线上内容。
 
 ## 已确认的其他结论
 
