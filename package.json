@@ -21,6 +21,9 @@
     "docs",
     "icon.svg",
     "README.md",
+    "CHANGELOG.md",
+    "DEVELOPMENT.md",
+    "RELEASE.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -42,7 +45,8 @@
     }
   },
   "scripts": {
-    "test": "node test/run-all.mjs"
+    "test": "node test/run-all.mjs",
+    "check:release": "node scripts/check-release.mjs"
   },
   "keywords": [
     "deepseek-harness",
