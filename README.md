@@ -48,6 +48,8 @@
 - **本地目录 / 打包文件**：选择本项目的目录，或 `npm pack` 后生成的 `dsh-trae-cai-<version>.tgz`。
 - **Git 仓库**：`git+https://github.com/chuymxxr/dsh-trae-cai.git`（需 `git` 可用）。
 
+> 如果旧版是从本地目录链接安装的，请先在 DSH 中停用并卸载旧版、确认源码已有备份且目录仍完整，再安装 Release 包；不要直接覆盖链接安装。账号配置与凭据通常不会因更换安装包而清除。
+
 安装完成后重启 DSH 生效。
 
 > 本插件未发布到 npm，请勿使用 `npm install dsh-trae-cai` 或在「添加插件」中填写包名安装。
@@ -57,6 +59,16 @@
 - **`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`**：这是 DSH 配置目录里**其他已安装插件**的锁文件校验失败，与本插件无关（安装任何插件时都会先校验整个锁文件）。请查看报错中列出的包名，按 DSH / pnpm 的提示处理该包后重试。
 - **下载链接超时或无法访问 GitHub**：请改用「本地目录 / 打包文件」方式，手动下载 Release 中的 `dsh-trae-cai-<version>.tgz` 后安装。
 - **提示 DSH 版本不满足**：本插件要求 DSH `0.4.0-rc.1` 及以上的 0.4.x 版本。
+
+## 开发与发布
+
+以下文档和检查脚本位于源码仓库；安装插件不需要执行开发检查。
+
+- 本地开发与测试：见 `DEVELOPMENT.md`。
+- 发布流程：见 `RELEASE.md`（不要求本地 Git，可用 Tabbit 在 GitHub 网页提交并创建标签）。
+- 发布前检查：运行 `node scripts/check-release.mjs --tag v<版本号>`。
+- 版本记录：见 `CHANGELOG.md`。
+- 事故复盘：见 `docs/incidents/`。
 
 ## 合规与风险提示
 
