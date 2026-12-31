@@ -1,6 +1,6 @@
 # dsh-trae-cai（TRAE 多账号模型与额度）
 
-独立的 TRAE 企业版 / 个人版多账号 DeepSeek Harness（DSH）插件包，支持 DSH `^0.4.0-rc.1`（已在 `0.4.0-rc.1` 验证）。
+独立的 TRAE 企业版 / 个人版多账号 DeepSeek Harness（DSH）插件包，支持 DSH `0.4.0-rc.1` 及以上的 0.4.x 版本（已在 `0.4.0-rc.1` 验证）。
 
 - **包名**：`dsh-trae-cai`
 - **模型路由前缀**：`trae-multi-<key>`（每个账号一个独立分组）
@@ -45,11 +45,18 @@
 
 - **Release 安装包链接（推荐，无需 git）**：直接粘贴以下链接即可安装：
   `https://github.com/chuymxxr/dsh-trae-cai/releases/download/v0.1.0/dsh-trae-cai-0.1.0.tgz`
-- **本地目录 / 打包文件**：选择本项目的目录，或下载 `dsh-trae-cai-0.1.0.tgz` 后选择该文件进行安装。
-- **npm 包**（发布到 npm registry 后）：`dsh-trae-cai`（或 `dsh-trae-cai@0.1.0`）。
+- **本地目录 / 打包文件**：选择本项目的目录，或 `npm pack` 后生成的 `dsh-trae-cai-<version>.tgz`。
 - **Git 仓库**：`git+https://github.com/chuymxxr/dsh-trae-cai.git`（需 `git` 可用）。
 
 安装完成后重启 DSH 生效。
+
+> 本插件未发布到 npm，请勿使用 `npm install dsh-trae-cai` 或在「添加插件」中填写包名安装。
+
+#### 安装失败排查
+
+- **`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`**：这是 DSH 配置目录里**其他已安装插件**的锁文件校验失败，与本插件无关（安装任何插件时都会先校验整个锁文件）。请查看报错中列出的包名，按 DSH / pnpm 的提示处理该包后重试。
+- **下载链接超时或无法访问 GitHub**：请改用「本地目录 / 打包文件」方式，手动下载 Release 中的 `dsh-trae-cai-<version>.tgz` 后安装。
+- **提示 DSH 版本不满足**：本插件要求 DSH `0.4.0-rc.1` 及以上的 0.4.x 版本。
 
 ## 合规与风险提示
 
