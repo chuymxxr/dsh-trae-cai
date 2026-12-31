@@ -21,23 +21,32 @@ jobs:
           node-version: 22
 
       - name: Check tag matches package version
+        id: version
         run: |
-          PKG_VERSION="v$(node -p "require('./package.json').version")"
-          if [ "$PKG_VERSION" != "${GITHUB_REF_NAME}" ]; then
-            echo "::error::tag $GITHUB_REF_NAME does not match package.json version $PKG_VERSION"
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "v$VERSION" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version v$VERSION"
             exit 1
           fi
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Run tests
-        run: node test/run-all.mjs
+      - name: Run release checks and tests
+        run: node scripts/check-release.mjs --tag "${GITHUB_REF_NAME}"
 
-      - name: Pack
-        run: npm pack
+      - name: Pack and verify asset name
+        run: |
+          EXPECTED="dsh-trae-cai-${{ steps.version.outputs.value }}.tgz"
+          ACTUAL="$(npm pack --silent)"
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "::error::expected $EXPECTED but npm pack produced $ACTUAL"
+            exit 1
+          fi
+          test -f "$EXPECTED"
 
       - name: Compute SHA-256
         id: sha
         run: |
-          FILE="$(ls dsh-trae-cai-*.tgz)"
+          FILE="dsh-trae-cai-${{ steps.version.outputs.value }}.tgz"
           echo "file=$FILE" >> "$GITHUB_OUTPUT"
           echo "sha=$(sha256sum "$FILE" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
@@ -54,7 +63,7 @@ jobs:
             在 DeepSeek Harness（DSH `0.4.0-rc.1` 及以上的 0.4.x 版本）中打开 **插件 → 添加插件**，粘贴下方链接直接安装：
 
             ```
-            https://github.com/chuymxxr/dsh-trae-cai/releases/download/${{ github.ref_name }}/dsh-trae-cai-${{ github.ref_name }}.tgz
+            https://github.com/chuymxxr/dsh-trae-cai/releases/download/${{ github.ref_name }}/dsh-trae-cai-${{ steps.version.outputs.value }}.tgz
             ```
 
             也可以下载下方 Assets 里的安装包文件，在「添加插件」中选择该本地文件进行安装。
@@ -66,10 +75,8 @@ jobs:
             3. 在会话的模型选择器中选择对应账号分组（`trae-multi-*`）下的模型即可使用。
 
             安装失败时请参阅仓库 README 的「安装失败排查」。
-      - name: Append checksum to release notes
-        run: |
-          gh release edit "${{ github.ref_name }}" \
-            --repo "$GITHUB_REPOSITORY" \
-            --notes-append $'- 文件：`${{ steps.sha.outputs.file }}`\n- SHA-256：`${{ steps.sha.outputs.sha }}`'
-        env:
-          GH_TOKEN: ${{ github.token }}
+
+            ## 文件校验
+
+            - 文件：`${{ steps.sha.outputs.file }}`
+            - SHA-256：`${{ steps.sha.outputs.sha }}`
