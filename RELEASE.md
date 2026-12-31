@@ -25,6 +25,7 @@
 ### Tabbit 网页提交注意
 
 - GitHub 使用 CodeMirror 编辑器；粘贴后以编辑器文档状态校验，不用显示行数猜测内容。
+- 新文件名用真实键盘逐字输入（如 Tabbit 的 `pressSequentially`），确认提交按钮已启用；单纯 `fill` 可能不会触发 GitHub 的文件名校验。
 - 文件名输入 `.github/workflows/release.yml` 这类路径时，确认面包屑目录正确，再提交。
 - 提交按钮点击后如页面跳转到目录而不是文件页，不据此判断失败；用 GitHub 只读接口或仓库页面确认是否已提交，避免重复提交。
 - 工作流文件需要 GitHub 账号具有 `workflow` 权限。
@@ -49,11 +50,13 @@ https://github.com/chuymxxr/dsh-trae-cai/releases/new
 
 1. 校验标签与 `package.json` 版本一致。
 2. 运行 `node scripts/check-release.mjs --tag <标签>`（包含完整测试）。
-3. 执行 `npm pack`。
-4. 创建 Release 并上传 `.tgz`。
-5. 创建或更新同名 Release，上传安装包，并在同一次发布说明写入 SHA-256。
+3. 执行 `npm pack`，核对安装包文件名没有额外的 `v` 前缀。
+4. 计算安装包 SHA-256。
+5. 创建或更新同名 Release，上传 `.tgz`，并在同一次发布说明写入安装链接和校验值。
 
 **注意：该工作流于 2026-12-31 加入，但截至本记录创建时尚未实际执行过。第一次使用必须检查 Actions，不得假定自动发布一定成功。**
+
+普通 `main` 分支提交不会触发该工作流；只有新标签才会触发。不能用“Actions 没有运行记录”判断工作流失效。
 
 ## 三、检查线上发布
 
